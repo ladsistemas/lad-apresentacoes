@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KDS LadFood — Fila de Pedidos por praça</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/apresentacao.css">
+<style>
+  .tela .corpo.print video { display: block; width: 100%; height: auto; background: #111318; }
+  .cupom { max-width: 380px; }
+  .cupom img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: var(--sombra); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="../assets/logo_transparente.png" alt="Lad Sistemas">
+    <span class="tag">KDS</span>
+    <a href="../" class="voltar">← todas as apresentações</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Cada praça no seu tempo,<br>nenhum pedido sai pela metade.</h1>
+    <p class="sub">O KDS do LadFood troca a comanda de papel por telas na cozinha. O pedido do iFood, da 99Food ou do Anota AI cai na praça certa, a expedição só despacha quando tudo está pronto, a conta imprime na hora do despacho e o dono acompanha tudo pelo navegador.</p>
+
+    <div class="essencial">
+      <div class="rot">O essencial</div>
+      <ul>
+        <li><strong>Uma tela por praça:</strong> o tablet do sushi vê só o sushi, a cozinha quente só os pratos quentes.</li>
+        <li><strong>Pedido inteiro ou nada:</strong> a expedição só recebe o pedido quando todas as praças marcaram pronto.</li>
+        <li><strong>Tempo medido item a item:</strong> relatório por praça com média, mediana e o que passou do limite.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="indice">
+  <div class="wrap">
+    <a href="#video">O fluxo em 1 minuto</a>
+    <a href="#problema">O problema</a>
+    <a href="#pracas">Telas por praça</a>
+    <a href="#expedicao">Expedição e conta</a>
+    <a href="#online">KDS online</a>
+    <a href="#relatorio">Tempo por praça</a>
+    <a href="#limites">O que não prometer</a>
+    <a href="#vender">Para vender</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section id="video">
+  <h2><span class="num">1</span> O fluxo em 1 minuto</h2>
+  <p class="lead">Um pedido do iFood com sushi, prato quente e refrigerante, da chegada ao despacho.</p>
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">Pedido #4845 · iFood · Sushi + Cozinha quente + Bar</span>
+    </div>
+    <div class="corpo print"><video src="img/kds-fluxo.mp4" poster="img/kds-fluxo-poster.jpg" controls muted playsinline preload="metadata"></video></div>
+  </div>
+  <p class="legenda">Gravação real do PDV 12.16.59 e do KDS online, com pedidos e loja de demonstração.</p>
+
+  <div class="fluxo">
+    <div class="rot">O caminho do pedido</div>
+    <div class="itens">
+      <span class="item">Chega da plataforma</span>
+      <span class="seta">→</span>
+      <span class="item">Aberto e Produção em cada praça</span>
+      <span class="seta">→</span>
+      <span class="item">Embalando (inteiro)</span>
+      <span class="seta">→</span>
+      <span class="item">Pronto: imprime a conta</span>
+      <span class="seta">→</span>
+      <span class="item fim">Expedido</span>
+    </div>
+  </div>
+</section>
+
+<section id="problema">
+  <h2><span class="num">2</span> O problema</h2>
+  <p class="lead">Sexta, 20h. Doze pedidos na tela do iFood, três praças e um balcão de expedição.</p>
+  <p>Com comanda de papel, cada praça tem que achar a sua parte no meio do cupom, a comanda some, o prato quente fica pronto e o sushi ainda nem começou. O pedido sai incompleto, o motoboy volta, e ninguém sabe quanto tempo cada praça levou.</p>
+
+  <div class="cartoes">
+    <div class="cartao nao">
+      <h4>Hoje</h4>
+      <p>Cupom impresso em cada praça, pedido montado "no grito" na expedição, bebida esquecida e reclamação de pedido incompleto. O tempo de preparo é um chute.</p>
+    </div>
+    <div class="cartao bom">
+      <h4>Com o KDS do LadFood</h4>
+      <p>Cada praça vê só os seus itens com as observações do cliente, a expedição recebe o pedido completo com a bebida junto, a conta sai no despacho e o tempo fica medido.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pracas">
+  <h2><span class="num">3</span> Uma tela para cada praça</h2>
+  <p class="lead">O mesmo pedido aparece em telas diferentes, cada uma com a sua parte.</p>
+
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">PDV / Consultas / Fila de Pedidos · tablet do Sushi</span>
+    </div>
+    <div class="corpo print"><img src="img/praca-sushi.jpg" alt="Fila de Pedidos do Sushi com o pedido 4845 em Embalando, aguardando a Cozinha quente"></div>
+  </div>
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">PDV / Consultas / Fila de Pedidos · tablet da Cozinha quente</span>
+    </div>
+    <div class="corpo print"><img src="img/praca-cozinha.jpg" alt="Fila de Pedidos da Cozinha quente com os pratos e as observações dos clientes"></div>
+  </div>
+  <p class="legenda">Telas reais do PDV com dados de demonstração. Mesmo pedido #4845: o hot roll e o temaki no Sushi, o yakisoba na Cozinha quente.</p>
+
+  <ul class="lista">
+    <li><strong>Filtro por setor no perfil:</strong> cada tablet entra com um usuário cujo perfil diz quais setores ele vê. O setor vem do cadastro do produto.</li>
+    <li><strong>Um toque avança:</strong> Aberto → Produção → pronto. Dá para usar os atalhos de teclado 1 a 9 em vez do toque.</li>
+    <li><strong>Observação do cliente no card:</strong> "sem cebolinha", "sem cream cheese", "mandar hashi extra" aparecem em destaque.</li>
+    <li><strong>Tempo restante em cada card</strong>, contado pela previsão de entrega do pedido. Passou, aparece "2 min atraso" em vermelho.</li>
+    <li><strong>Busca pelo número:</strong> o campo Nº do pedido acha o pedido pelo número do cupom ou da plataforma.</li>
+  </ul>
+
+  <div class="aviso info">
+    <p><strong>"Aguardando: Cozinha quente".</strong> Quando o sushi termina antes, o card mostra quem falta. O pedido só passa para Embalando quando todas as praças marcaram pronto, então a expedição nunca recebe meio pedido.</p>
+  </div>
+  <div class="aviso ok">
+    <p><strong>Bebida não trava o pedido.</strong> Setores sem produção (bar, geladeira) podem ser configurados para nascer direto em Embalando: o refrigerante não aparece em nenhuma praça e já está no card da expedição.</p>
+  </div>
+</section>
+
+<section id="expedicao">
+  <h2><span class="num">4</span> Expedição e a conta no despacho</h2>
+  <p class="lead">A expedição vê o pedido completo, embala e marca Pronto. Nesse toque a conta sai na impressora.</p>
+
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">PDV / Consultas / Fila de Pedidos · Expedição (Embalando, Pronto, Expedido)</span>
+    </div>
+    <div class="corpo print"><img src="img/expedicao-embalando.jpg" alt="Tela da expedição com o pedido 4845 completo em Embalando: coca-cola, hot roll, temaki e yakisoba"></div>
+  </div>
+  <p class="legenda">Tela real do PDV com dados de demonstração.</p>
+
+  <div class="lado">
+    <div class="cupom"><img src="img/conta-impressa.jpg" alt="Conta impressa do pedido 4845 com endereço, pagamento e itens"></div>
+    <div>
+      <h3>O que acontece no Pronto</h3>
+      <ul class="lista" style="margin-top:0;">
+        <li><strong>A conta imprime sozinha</strong> na impressora do caixa ou da expedição, com previsão de entrega, endereço, forma de pagamento e itens. Ao lado, o cupom real que saiu na demonstração.</li>
+        <li><strong>iFood e 99Food recebem o aviso de pedido pronto</strong> no mesmo toque. Quem prefere avisar só quando o motoboy sai pode configurar o aviso no Expedido.</li>
+        <li><strong>A impressão é configurável:</strong> pode sair no início da produção, no Pronto, ou nos dois.</li>
+        <li><strong>Expedido:</strong> saiu com o entregador. O pedido fica marcado como Expedido e o tempo de cada etapa fica registrado.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="online">
+  <h2><span class="num">5</span> KDS online: o dono acompanha de qualquer lugar</h2>
+  <p class="lead">No navegador, do celular ou do computador, sem estar na loja.</p>
+
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">kds.ladfood.com.br</span>
+    </div>
+    <div class="corpo print"><img src="img/online-kanban.jpg" alt="KDS online em colunas: Aberto, Em Produção, Embalando, Pronto para Despache, Expedido e Entregue"></div>
+  </div>
+  <p class="legenda">KDS online com a loja de demonstração.</p>
+
+  <div class="lado">
+    <div class="celular"><span class="rot-passo">detalhe do pedido</span><img src="img/online-detalhe.jpg" alt="Detalhe do pedido 4845 no KDS online"></div>
+    <div>
+      <ul class="lista" style="margin-top:0;">
+        <li><strong>Colunas por etapa:</strong> Aberto, Em Produção, Embalando, Pronto para Despache, Expedido e Entregue. O pedido muda de coluna sozinho.</li>
+        <li><strong>Logo da plataforma em cada card</strong> (iFood, 99Food, Anota AI), cliente, tempo decorrido, previsão, pagamento e valor.</li>
+        <li><strong>Atrasado em vermelho:</strong> o card mostra "Atrasado 4min" quando passa da previsão.</li>
+        <li><strong>Filtros</strong> por empresa, loja, status e balcão ou delivery, e busca por número ou nome do cliente. Quem tem mais de uma loja vê todas na mesma tela.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="relatorio">
+  <h2><span class="num">6</span> Quanto cada praça demora</h2>
+  <p class="lead">Como cada item é marcado na praça, o tempo de produção deixa de ser chute.</p>
+
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">kds.ladfood.com.br / Relatório · 7 dias</span>
+    </div>
+    <div class="corpo print"><img src="img/online-relatorio.jpg" alt="Relatório por praça: Sushi 6,3 min de média, Cozinha quente 8,6 min"></div>
+  </div>
+  <p class="legenda">Relatório do KDS online com uma semana de pedidos de demonstração.</p>
+
+  <div class="numeros">
+    <div class="numero"><div class="n">6,3 min</div><div class="t">média do Sushi na semana da demonstração</div></div>
+    <div class="numero"><div class="n">8,6 min</div><div class="t">média da Cozinha quente, 13% acima de 12 min</div></div>
+    <div class="numero"><div class="n">62%</div><div class="t">dos itens no tempo; o relatório tem Hoje, Ontem e 7 dias</div></div>
+  </div>
+
+  <ul class="lista">
+    <li><strong>Por praça:</strong> itens produzidos, tempo médio, mediana e a distribuição entre no tempo (até 8 min), atenção (8 a 12 min) e atrasado (acima de 12 min).</li>
+    <li><strong>Em aberto:</strong> o que ainda não foi marcado fica separado e não distorce a média.</li>
+    <li><strong>Para que serve:</strong> descobrir qual praça segura o pedido no pico e onde vale reforçar a equipe.</li>
+  </ul>
+</section>
+
+<section id="limites">
+  <h2><span class="num">7</span> O que não prometer</h2>
+  <div class="cartoes">
+    <div class="cartao nao">
+      <h4>Tablet incluso</h4>
+      <p>A loja usa os tablets, monitores ou computadores dela. A Fila de Pedidos roda no navegador apontando para o PDV da loja.</p>
+    </div>
+    <div class="cartao nao">
+      <h4>Atualização instantânea na praça</h4>
+      <p>A tela da praça se atualiza sozinha a cada 15 segundos. O toque de quem avança é imediato, mas o pedido novo pode levar até 15 s para aparecer.</p>
+    </div>
+    <div class="cartao nao">
+      <h4>Cronometrar o prato</h4>
+      <p>O tempo é do pedido cair na praça até alguém marcar pronto. Se a equipe marca atrasado, o relatório mostra atrasado.</p>
+    </div>
+    <div class="cartao nao">
+      <h4>Funcionar sem cadastro</h4>
+      <p>Produto sem setor não vai para nenhuma praça. O cadastro de setor dos produtos é parte da implantação.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vender">
+  <h2><span class="num">8</span> Para o time comercial e o suporte</h2>
+
+  <div class="interno">
+    <span class="marca-int">Uso interno</span>
+
+    <h3>Quem é o cliente certo</h3>
+    <ul class="lista">
+      <li>Delivery com volume (iFood, 99Food, Anota AI) e mais de uma praça: japonês, hamburgueria com chapa e fritadeira, pizzaria com forno e montagem</li>
+      <li>Quem reclama de pedido saindo incompleto, de bebida esquecida ou de comanda de papel perdida</li>
+      <li>Rede ou dono que não fica na loja e quer ver o andamento de fora</li>
+    </ul>
+
+    <h3>Implantação</h3>
+    <div class="passos">
+      <div class="passo"><span class="n">1</span><h4>Setores</h4><p>Cadastrar as praças (Sushi, Cozinha quente, Bar) e o setor de cada produto. Bebidas e itens sem preparo no setor sem produção.</p></div>
+      <div class="passo"><span class="n">2</span><h4>Etapas do KDS</h4><p>Ligar o KDS no parâmetro e escolher as etapas por tipo de pedido (delivery, retirada, balcão) e em que etapa a conta imprime.</p></div>
+      <div class="passo"><span class="n">3</span><h4>Um usuário por tela</h4><p>Perfil de cada tablet com os setores e as etapas que ele vê: praça vê Aberto e Produção, expedição vê Embalando em diante.</p></div>
+      <div class="passo fim"><span class="n">4</span><h4>Pedido de teste</h4><p>Um pedido com item de cada praça e uma bebida, passando por todas as telas até o Expedido.</p></div>
+    </div>
+
+    <h3>Demonstração em 3 minutos</h3>
+    <ul class="lista">
+      <li>Passar o vídeo do item 1 ou abrir duas telas da Fila de Pedidos lado a lado, com setores diferentes</li>
+      <li>Lançar um pedido com item das duas praças e uma bebida; avançar uma praça e mostrar o "Aguardando"</li>
+      <li>Avançar a outra praça e mostrar o pedido inteiro na expedição; marcar Pronto e mostrar a conta saindo</li>
+      <li>Abrir o KDS online no celular e o relatório por praça</li>
+    </ul>
+
+    <h3>Objeções e resposta</h3>
+    <div class="qa">
+      <div class="p">"Preciso comprar tablet?"</div>
+      <div class="r">Serve o tablet, o monitor ou o computador que a loja já tem, com navegador na mesma rede do PDV.</div>
+    </div>
+    <div class="qa">
+      <div class="p">"E a bebida, que ninguém produz?"</div>
+      <div class="r">Vai direto para a expedição, sem passar por praça, e não segura o pedido.</div>
+    </div>
+    <div class="qa">
+      <div class="p">"O iFood fica sabendo que o pedido está pronto?"</div>
+      <div class="r">Sim, iFood e 99Food recebem o aviso no Pronto. Dá para mudar para o Expedido, se a loja preferir.</div>
+    </div>
+    <div class="qa">
+      <div class="p">"Ainda vou imprimir comanda em cada praça?"</div>
+      <div class="r">Não precisa. A praça trabalha pela tela e a conta sai uma vez, na expedição.</div>
+    </div>
+    <div class="qa">
+      <div class="p">"Consigo ver de casa?"</div>
+      <div class="r">Sim, pelo KDS online no navegador, com todas as lojas na mesma tela.</div>
+    </div>
+
+    <h3>Antes de fechar</h3>
+    <ul class="lista">
+      <li>Conferir se o PDV do cliente está atualizado: a trava "pedido inteiro", a bebida direto em Embalando e a busca pelo número (12.16.49) entraram ao longo da versão 12.16.</li>
+      <li>Relatório por praça e acesso ao KDS online: confirmar com o Daniel que está liberado para a empresa do cliente.</li>
+      <li>Preço do módulo: seguir a política de preço vigente; em caso de dúvida, falar com o Daniel.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">9</span> Em uma frase</h2>
+  <div class="fecho">
+    <p>O pedido chega da plataforma, cada praça faz a sua parte na própria tela, a expedição só despacha o pedido completo com a conta impressa na hora, e o dono vê tudo e quanto cada praça demorou, de onde estiver.</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Lad Sistemas · KDS LadFood · material de apoio comercial<br>
+  Telas e vídeo reais do PDV 12.16.59 e do KDS online, com loja e pedidos de demonstração, dezembro de 2026.
+</footer>
+</body>
+</html>
