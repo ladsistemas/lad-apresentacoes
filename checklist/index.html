@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist Digital — Rotinas da Loja</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/apresentacao.css">
+<style>
+  .tablet .tela-int.cel { padding: 16px 14px; min-height: 0; gap: 8px; }
+  .cel .topo-c { font-size: 1rem; font-weight: 700; }
+  .cel .barra { height: 8px; border-radius: 99px; background: var(--fundo); overflow: hidden; margin: 4px 0 2px; }
+  .cel .barra span { display: block; height: 100%; background: var(--ok); }
+  .cel .prog { font-size: .72rem; color: var(--texto-fraco); }
+  .cel .grupo { font-size: .66rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--laranja); margin-top: 6px; }
+  .tarefa { border: 1px solid var(--linha); border-radius: 10px; padding: 9px 10px; display: flex; gap: 9px; align-items: flex-start; font-size: .8rem; }
+  .tarefa .cx { flex: 0 0 18px; height: 18px; border-radius: 5px; border: 2px solid var(--linha); margin-top: 1px; }
+  .tarefa.feita { background: var(--ok-fundo); border-color: #cfe9dd; }
+  .tarefa.feita .cx { background: var(--ok); border-color: var(--ok); }
+  .tarefa.feita .tx { text-decoration: line-through; color: var(--texto-fraco); }
+  .tarefa.atrasada { border-color: #f1c4c4; }
+  .tarefa .meta { display: block; font-size: .68rem; color: var(--texto-fraco); margin-top: 3px; }
+  .tarefa .acao { margin-left: auto; font-size: .68rem; font-weight: 600; color: var(--azul); white-space: nowrap; }
+  .pill { display: inline-block; font-size: .62rem; font-weight: 600; padding: 1px 7px; border-radius: 99px; margin-left: 4px; }
+  .pill.ok { background: var(--ok-fundo); color: var(--ok); }
+  .pill.ruim { background: var(--ruim-fundo); color: var(--ruim); }
+  .pill.crit { background: var(--laranja-claro); color: var(--laranja); }
+  .foto-ev { height: 54px; width: 72px; border-radius: 6px; background: linear-gradient(135deg, #c9d6df, #8fa3b3); flex: 0 0 auto; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="../assets/logo_transparente.png" alt="Lad Sistemas">
+    <span class="tag">Checklist Digital</span>
+    <a href="../" class="voltar">← todas as apresentações</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>A rotina da loja feita,<br>comprovada e no horário.</h1>
+    <p class="sub">O gestor monta os checklists de abertura, fechamento, temperatura e limpeza, e cada funcionário marca o que fez pelo celular, com foto ou temperatura quando precisa de prova. O que atrasou chega no WhatsApp do dono. Tudo dentro do LadFood.</p>
+
+    <div class="essencial">
+      <div class="rot">O essencial</div>
+      <ul>
+        <li><strong>Sem papel na parede:</strong> cada um vê no celular só as tarefas dele, no dia certo.</li>
+        <li><strong>Prova, não promessa:</strong> foto, temperatura e observação ficam registradas com hora e responsável.</li>
+        <li><strong>O dono sabe na hora:</strong> tarefa que passou da hora-limite vira alerta no WhatsApp.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="indice">
+  <div class="wrap">
+    <a href="#problema">O problema</a>
+    <a href="#funcionario">No celular do funcionário</a>
+    <a href="#montar">Como o gestor monta</a>
+    <a href="#painel">O painel</a>
+    <a href="#alertas">Alertas</a>
+    <a href="#vender">Para vender</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section id="problema">
+  <h2><span class="num">1</span> O problema</h2>
+  <p class="lead">Todo restaurante tem rotina: abrir, conferir a câmara fria, receber mercadoria, limpar a coifa, fechar o caixa e trancar a porta. O difícil não é saber o que fazer, é saber se foi feito.</p>
+  <p>Hoje isso fica numa folha presa na parede, preenchida no fim do turno, quando alguém lembra, ou na confiança do "pode deixar que eu fiz".</p>
+
+  <div class="cartoes">
+    <div class="cartao nao">
+      <h4>Folha na parede</h4>
+      <p>Assinada de uma vez no fim do dia, com a mesma caneta. Ninguém sabe a que horas a temperatura foi medida, nem se foi medida. O dono só descobre que a câmara fria ficou fora da faixa quando o produto estraga ou a vigilância sanitária aparece.</p>
+    </div>
+    <div class="cartao bom">
+      <h4>Com o Checklist Digital</h4>
+      <p>Cada tarefa é marcada no momento em que é feita, por quem fez, com a hora registrada pelo sistema. Temperatura é número, não um "ok". Foto quando precisa de prova. E o que passou da hora vira alerta, não surpresa.</p>
+    </div>
+  </div>
+</section>
+
+<section id="funcionario">
+  <h2><span class="num">2</span> No celular do funcionário</h2>
+  <p class="lead">Abre o LadFood no celular, entra em "Meu Checklist" e vê só o que é dele hoje.</p>
+
+  <div class="quiosque">
+    <div class="tablet">
+      <span class="rot-passo">1 · o checklist do dia</span>
+      <div class="tela-int cel">
+        <div class="topo-c">Meu Checklist de Hoje</div>
+        <div class="barra"><span style="width:60%"></span></div>
+        <div class="prog">6 de 10 tarefas concluídas</div>
+        <div class="grupo">Abertura da Loja</div>
+        <div class="tarefa feita"><span class="cx"></span><span class="tx">Ligar equipamentos (chapa, fornos, geladeiras)<span class="meta">07:41 <span class="pill ok">no prazo</span></span></span></div>
+        <div class="tarefa feita"><span class="cx"></span><span class="tx">Conferir limpeza geral do salão<span class="meta">07:52 <span class="pill ok">no prazo</span></span></span></div>
+        <div class="tarefa atrasada"><span class="cx"></span><span>Verificar validade dos produtos em exposição<span class="meta">até 08:00 <span class="pill ruim">atrasado</span></span></span></div>
+        <div class="grupo">Recebimento de Mercadorias</div>
+        <div class="tarefa"><span class="cx"></span><span>Conferir nota com o pedido<span class="meta">até 10:00</span></span></div>
+      </div>
+    </div>
+    <div class="tablet">
+      <span class="rot-passo">2 · tarefa que pede prova</span>
+      <div class="tela-int cel">
+        <div class="grupo" style="margin-top:0">Controle de Temperatura</div>
+        <div class="tarefa feita"><span class="cx"></span><span class="tx">Câmara fria — refrigerados<span class="meta">faixa 0 a 5 °C · <strong style="color:var(--ok)">3,8 °C</strong></span></span></div>
+        <div class="tarefa"><span class="cx" style="border-color:var(--ruim)"></span><span>Freezer — congelados<span class="meta">faixa −22 a −18 °C · <span class="pill ruim">−14 °C fora da faixa</span></span></span></div>
+        <div class="grupo">Fechamento da Loja</div>
+        <div class="tarefa feita"><span class="cx"></span><span class="tx">Limpeza das bancadas<span class="meta">22:47 · com foto</span></span><span class="foto-ev"></span></div>
+        <div class="tarefa"><span class="cx"></span><span>Trancar portas e ativar alarme <span class="pill crit">crítica</span><span class="meta">até 23:30</span></span><span class="acao">📷 foto</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="legenda">Tela do produto com dados ilustrativos.</p>
+
+  <h3>Quatro jeitos de comprovar uma tarefa</h3>
+  <div class="cartoes">
+    <div class="cartao">
+      <span class="marca">Check</span>
+      <h4>Um toque</h4>
+      <p>Para o que não precisa de prova: ligar a chapa, retirar o lixo, trocar o saco.</p>
+    </div>
+    <div class="cartao">
+      <span class="marca">Número</span>
+      <h4>Temperatura ou valor</h4>
+      <p>O funcionário digita o que mediu. Se a tarefa tem faixa (0 a 5 °C, por exemplo), o valor fora dela fica marcado em vermelho.</p>
+    </div>
+    <div class="cartao">
+      <span class="marca">Foto</span>
+      <h4>Câmera do celular</h4>
+      <p>Abre a câmera direto. A foto sobe junto com a conclusão e o gestor vê no painel.</p>
+    </div>
+    <div class="cartao">
+      <span class="marca">Observação</span>
+      <h4>Texto livre</h4>
+      <p>Para registrar o que foi encontrado: "faltou 2 caixas de tomate", "vazamento na pia 2".</p>
+    </div>
+  </div>
+
+  <div class="aviso ok">
+    <p><strong>No prazo ou atrasado, quem diz é o sistema.</strong> A hora da conclusão é a do servidor, não a do celular. Tarefa com hora-limite concluída depois dela fica como "atrasado" para sempre, sem discussão.</p>
+  </div>
+</section>
+
+<section id="montar">
+  <h2><span class="num">3</span> Como o gestor monta</h2>
+  <p class="lead">Não começa do zero: sete checklists prontos para usar e ajustar.</p>
+
+  <div class="chips">
+    <span class="chip sel">Abertura da Loja</span><span class="chip">Fechamento da Loja</span>
+    <span class="chip">Controle de Temperatura (APPCC)</span><span class="chip">Higiene e Boas Práticas</span>
+    <span class="chip">Recebimento de Mercadorias</span><span class="chip">Limpeza Profunda Semanal</span>
+    <span class="chip">Manutenção Preventiva Mensal</span>
+  </div>
+  <p>O gestor clica em "Usar e ajustar", tira o que não serve, acrescenta o que é da casa e salva. Cada tarefa tem:</p>
+
+  <div class="rolagem">
+    <table class="t">
+      <thead><tr><th>Configuração</th><th>Opções</th></tr></thead>
+      <tbody>
+        <tr><td>Quando aparece</td><td>Todo dia, em dias da semana escolhidos (ex.: seg, qua e sex) ou num dia do mês</td></tr>
+        <tr><td>Hora-limite</td><td>Opcional. Passou dela sem concluir, a tarefa vira atraso e gera alerta</td></tr>
+        <tr><td>Comprovação</td><td>Check, número com faixa e unidade, foto ou observação</td></tr>
+        <tr><td>Criticidade</td><td>Normal, alta ou crítica, e isso pesa na pontuação</td></tr>
+        <tr><td>Ordem</td><td>O gestor reordena as tarefas na sequência em que são feitas na loja</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Para quem vai cada checklist</h3>
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><h4>Por cargo</h4><p>"Abertura" vai para todo mundo do perfil Cozinha. Funcionário novo no perfil já recebe.</p></div>
+    <div class="passo"><div class="n">2</div><h4>Por pessoa</h4><p>"Fechamento do caixa" vai só para o gerente da noite, mesmo sendo de outro perfil.</p></div>
+    <div class="passo fim"><div class="n">3</div><h4>Exceção</h4><p>Tira alguém de um checklist do cargo sem mexer no resto do perfil.</p></div>
+  </div>
+</section>
+
+<section id="painel">
+  <h2><span class="num">4</span> O painel do gestor</h2>
+  <p class="lead">A pergunta das 9h: a loja abriu direito?</p>
+
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">app / checklist / painel</span>
+    </div>
+    <div class="corpo">
+      <div class="titulo">Painel Checklist</div>
+      <div class="desc">Situação do dia ao vivo · quinta-feira, 09:12</div>
+      <div class="kpis">
+        <div class="kpi"><div class="rot">Conclusão</div><div class="val">78%</div></div>
+        <div class="kpi"><div class="rot">Pontuação</div><div class="val">84</div></div>
+        <div class="kpi"><div class="rot">Atrasadas</div><div class="val sobe">3</div></div>
+        <div class="kpi"><div class="rot">Críticas pendentes</div><div class="val sobe">1</div></div>
+        <div class="kpi"><div class="rot">Não feitas</div><div class="val">0</div></div>
+      </div>
+      <table class="t">
+        <thead><tr><th>Atraso</th><th>Funcionário</th><th>Checklist</th><th>Limite</th><th>Criticidade</th></tr></thead>
+        <tbody>
+          <tr><td>Verificar validade dos produtos em exposição</td><td>Carlos Eduardo</td><td>Abertura da Loja</td><td>08:00</td><td><span class="selo atencao">alta</span></td></tr>
+          <tr><td>Câmara fria — refrigerados</td><td>Juliana Reis</td><td>Controle de Temperatura</td><td>08:30</td><td><span class="selo ruim">crítica</span></td></tr>
+          <tr><td>Conferir troco/fundo de caixa</td><td>Marcos Vinícius</td><td>Abertura da Loja</td><td>08:30</td><td><span class="selo neutro">normal</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="legenda">Tela do produto com dados ilustrativos.</p>
+
+  <div class="cartoes">
+    <div class="cartao">
+      <span class="marca">Ao vivo</span>
+      <h4>Conclusão e atrasos</h4>
+      <p>Quanto da rotina do dia já foi feito, por checklist e por funcionário, e o que está atrasado agora.</p>
+    </div>
+    <div class="cartao">
+      <span class="marca">Prova</span>
+      <h4>Evidências</h4>
+      <p>As fotos e observações do dia escolhido, com funcionário, hora e se foi no prazo. Quem pede a foto finalmente vê a foto.</p>
+    </div>
+    <div class="cartao">
+      <span class="marca">Equipe</span>
+      <h4>Ranking</h4>
+      <p>Pontuação de hoje, da semana ou do mês, por funcionário ou por cargo. Os três primeiros ganham medalha.</p>
+    </div>
+    <div class="cartao">
+      <span class="marca">Assistente de IA</span>
+      <h4>Pergunte em português</h4>
+      <p>Pelo assistente de IA do LadFood, o dono pergunta "quem atrasou a abertura hoje?" ou "mostra as fotos do fechamento de ontem" sem abrir o painel.</p>
+    </div>
+  </div>
+
+  <h3>Como a pontuação é calculada</h3>
+  <p>Vai de 0 a 100. Cada tarefa vale pelo peso da criticidade: normal vale 1, alta vale 2 e crítica vale 3. Feita no prazo conta inteira, feita atrasada conta metade e não feita não conta. Esquecer de trancar a porta pesa três vezes mais do que esquecer de trocar o saco de lixo.</p>
+</section>
+
+<section id="alertas">
+  <h2><span class="num">5</span> O alerta chega no WhatsApp</h2>
+  <p class="lead">O dono não precisa abrir o painel para saber que algo ficou para trás.</p>
+
+  <div class="lado">
+    <div class="wa">
+      <div class="wa-topo"><span class="av">LF</span><div>LadFood<small>alerta automático</small></div></div>
+      <div class="wa-corpo">
+        <div class="msg entra"><div class="txt"><strong>Checklist LadFood</strong> - tarefas com hora-limite estourada:
+- Carlos Eduardo: "Verificar validade dos produtos em exposição" venceu às 08:00
+- Juliana Reis: "Câmara fria - refrigerados" venceu às 08:30</div><span class="hora">08:30</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Como funciona</h3>
+      <ul class="lista">
+        <li>Das 7h às 23h30, a cada meia hora, o sistema procura tarefas que passaram da hora-limite sem ser concluídas.</li>
+        <li>Junta tudo numa mensagem só e manda para o WhatsApp cadastrado pelo gestor. Não é uma mensagem por tarefa.</li>
+        <li>Cada atraso é avisado uma vez. Não fica repetindo a cada meia hora.</li>
+        <li>Sem telefone cadastrado, os alertas ficam só no painel.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="legenda">Mensagem com dados ilustrativos.</p>
+</section>
+
+<section id="vender">
+  <h2><span class="num">6</span> Para o time comercial</h2>
+
+  <div class="interno">
+    <span class="marca-int">Uso interno</span>
+
+    <h3>Contra o que estamos competindo</h3>
+    <div class="rolagem">
+      <table class="t">
+        <thead><tr><th></th><th>App de checklist avulso</th><th>Checklist do LadFood</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Cadastro</strong></td><td>Refazer equipe e cargos em outro sistema</td><td>Funcionários e perfis que já estão no LadFood</td></tr>
+          <tr><td><strong>Cobrança</strong></td><td>Por usuário ou por loja, fatura separada</td><td>Dentro da relação que o cliente já tem</td></tr>
+          <tr><td><strong>Modelos</strong></td><td>Genéricos, de qualquer setor</td><td>Abertura, fechamento, APPCC e recebimento de restaurante</td></tr>
+          <tr><td><strong>Suporte</strong></td><td>Outro fornecedor, outro canal</td><td>Mesmo suporte do sistema</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Quem é o cliente certo</h3>
+    <ul class="lista">
+      <li>Mais de uma loja, ou dono que não fica na loja o dia todo</li>
+      <li>Quem já teve problema com vigilância sanitária, produto vencido ou câmara fria desligada</li>
+      <li>Quem usa folha de checklist na parede hoje: a demonstração é a própria folha dele digitalizada</li>
+      <li>Franquia ou rede que precisa de padrão igual em todas as unidades</li>
+    </ul>
+
+    <h3>Perguntas para qualificar</h3>
+    <ul class="lista">
+      <li>Como vocês controlam a abertura e o fechamento da loja hoje?</li>
+      <li>Quem confere a temperatura da câmara fria, e onde isso fica anotado?</li>
+      <li>Quando foi a última vez que algo deixou de ser feito e você só soube depois?</li>
+      <li>Os funcionários têm celular no turno?</li>
+    </ul>
+
+    <h3>Objeções e resposta</h3>
+    <div class="qa">
+      <div class="p">"Meu funcionário vai marcar sem fazer."</div>
+      <div class="r">Para o que importa, peça prova: foto ou o número medido. A hora da marcação é registrada pelo servidor e o gestor vê as fotos no painel. Tarefa com hora-limite marcada de uma vez no fim do turno aparece como atrasada.</div>
+    </div>
+    <div class="qa">
+      <div class="p">"Nem todo funcionário tem celular."</div>
+      <div class="r">Cada um entra com o próprio login, então pode usar o celular dele ou um aparelho da loja, trocando de usuário. O ideal é que quem executa a tarefa marque na hora.</div>
+    </div>
+    <div class="qa">
+      <div class="p">"Dá trabalho montar?"</div>
+      <div class="r">Os sete modelos prontos cobrem a rotina de quase todo restaurante. O gestor ajusta em minutos e atribui por cargo, sem configurar pessoa por pessoa.</div>
+    </div>
+    <div class="qa">
+      <div class="p">"Avisa no celular do funcionário quando a tarefa vence?"</div>
+      <div class="r">Hoje não há notificação no celular do funcionário. O alerta vai para o WhatsApp do gestor e para o painel. O funcionário vê os atrasos em vermelho quando abre o checklist.</div>
+    </div>
+
+    <h3>Antes de fechar</h3>
+    <ul class="lista">
+      <li>Cada funcionário que executa precisa de login no LadFood com a permissão "Executar Checklist"; o gestor precisa de "Gerenciar Checklist"</li>
+      <li>Alinhar o valor com a diretoria antes de citar número ao cliente</li>
+      <li>Combinar o telefone que recebe os alertas e quem vai montar os checklists na implantação</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">7</span> Em uma frase</h2>
+  <div class="fecho">
+    <p>A folha da parede vira um checklist no celular de cada funcionário, com hora, foto e temperatura de verdade, e o dono fica sabendo pelo WhatsApp do que ficou para trás, sem contratar outro sistema.</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Lad Sistemas · Checklist Digital · material de apoio comercial
+</footer>
+</body>
+</html>
