@@ -336,6 +336,25 @@
     .sw-item strong { display: block; font-size: .9rem; color: var(--gray-900); }
     .sw-item small  { color: var(--gray-500); font-size: .8rem; }
 
+    /* Downloads */
+    .dl-table td a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .dl-table td:first-child { white-space: nowrap; }
+    .dl-table td a:hover { text-decoration: underline; }
+    .steps { padding-left: 1.25rem; font-size: .9rem; line-height: 1.7; color: var(--gray-700); }
+    .steps li { margin-bottom: .35rem; }
+    .cmd {
+      display: block;
+      background: var(--gray-900);
+      color: #f9fafb;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: .82rem;
+      padding: .75rem 1rem;
+      border-radius: 8px;
+      margin: .5rem 0 1rem;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
     /* Print */
     .print-btn {
       position: fixed;
@@ -391,6 +410,7 @@
   <button onclick="showSection('rede')">Rede</button>
   <button onclick="showSection('impressoras')">Impressoras</button>
   <button onclick="showSection('software')">Software</button>
+  <button id="tab-downloads" onclick="showSection('downloads')">Downloads</button>
 </div>
 
 <div class="container">
@@ -931,7 +951,7 @@
       <div class="sw-item">
         <div class="sw-icon" style="background:var(--accent-light);">&#128230;</div>
         <div>
-          <strong>Apache Tomcat 9.0</strong>
+          <strong>Apache Tomcat 9.0.17</strong>
           <small>Servidor de aplica&ccedil;&atilde;o (porta 80)</small>
         </div>
       </div>
@@ -968,15 +988,8 @@
     <div class="alert alert-info">
       <span class="alert-icon">&#128279;</span>
       <div>
-        <strong>Portal de Downloads:</strong> <code>ladsistemas.com.br/download</code><br>
-        Estrutura: <code>Instaladores LAD &gt; 64 bits &gt; Java / Apache / PostgreSQL</code><br>
-        Download do sistema: <code>ladsistemas.com.br/ladfood.war</code>
+        <strong>Links para download:</strong> veja a aba <a href="#downloads" onclick="document.getElementById('tab-downloads').click(); return false;">Downloads</a>. O instalador autom&aacute;tico j&aacute; baixa e instala Java, Tomcat, PostgreSQL e o LAD Food.
       </div>
-    </div>
-
-    <div class="alert alert-warning">
-      <span class="alert-icon">&#9888;</span>
-      <div>Se o download demorar, troque <strong>https://</strong> por <strong>http://</strong>. Problemas de certificado digital podem causar lentid&atilde;o.</div>
     </div>
 
     <h2 class="section-title" style="margin-top:2rem">Resumo Comparativo de Hardware</h2>
@@ -1029,6 +1042,118 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </div>
+
+  <!-- DOWNLOADS -->
+  <div id="downloads" class="section">
+    <h2 class="section-title">Downloads para Instala&ccedil;&atilde;o</h2>
+    <p class="section-subtitle">Arquivos oficiais para instalar o LAD Food no servidor e nos caixas, e para liberar o acesso remoto da LAD.</p>
+
+    <h2 class="section-title" style="font-size:1.1rem">1. Instalador autom&aacute;tico do LAD Food (recomendado)</h2>
+    <div class="table-wrap">
+      <table class="dl-table">
+        <thead><tr><th>Arquivo</th><th>Para que serve</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://downloads.caixarapido.app.br/suporte/Instalar-LadFood.ps1">Instalar-LadFood.ps1</a></td>
+            <td>Instala uma m&aacute;quina do zero (Java, Visual C++, PostgreSQL, Tomcat, DLLs da Daruma, banco, LAD Food, firewall e atalhos) ou atualiza uma que j&aacute; tem o LAD Food, com backup e volta autom&aacute;tica.</td>
+          </tr>
+          <tr>
+            <td><a href="https://downloads.caixarapido.app.br/suporte/Assistente-LAD.ps1">Assistente-LAD.ps1</a></td>
+            <td>Cria o atalho <strong>Suporte LAD</strong> na &aacute;rea de trabalho.</td>
+          </tr>
+          <tr>
+            <td><a href="https://downloads.caixarapido.app.br/suporte/Status-LadFood.ps1">Status-LadFood.ps1</a></td>
+            <td>Cria o atalho <strong>Status LadFood</strong> (janela com a sa&uacute;de do sistema).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ol class="steps">
+      <li>Baixe os <strong>tr&ecirc;s arquivos</strong> e deixe na mesma pasta (os atalhos s&oacute; s&atilde;o criados com eles juntos). Se o navegador avisar, escolha <strong>Manter</strong>.</li>
+      <li>Abra o <strong>PowerShell como administrador</strong>, entre na pasta dos arquivos e rode:
+        <code class="cmd">powershell -ExecutionPolicy Bypass -File .\Instalar-LadFood.ps1</code>
+      </li>
+      <li>Em um <strong>caixa (terminal)</strong> que usa o banco do servidor, rode com o endere&ccedil;o do servidor:
+        <code class="cmd">powershell -ExecutionPolicy Bypass -File .\Instalar-LadFood.ps1 -Papel Terminal -EnderecoServidor http://IP-DO-SERVIDOR</code>
+      </li>
+    </ol>
+
+    <div class="alert alert-warning">
+      <span class="alert-icon">&#9888;</span>
+      <div>Rodar <code>.\Instalar-LadFood.ps1</code> direto d&aacute; &ldquo;O arquivo n&atilde;o est&aacute; assinado digitalmente&rdquo;. Use sempre o comando acima, com <code>-ExecutionPolicy Bypass</code>. O instalador recusa Windows anterior ao 8, porta em uso, outro Tomcat e banco que j&aacute; tem comandas. Windows 7 s&oacute; atualiza.</div>
+    </div>
+
+    <h2 class="section-title" style="font-size:1.1rem;margin-top:2rem">2. Instala&ccedil;&atilde;o manual (s&oacute; se o instalador autom&aacute;tico n&atilde;o puder ser usado)</h2>
+    <div class="table-wrap">
+      <table class="dl-table">
+        <thead><tr><th>Componente</th><th>Download</th><th>Observa&ccedil;&atilde;o</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Java JDK 8u201 (64-bit)</strong></td>
+            <td><a href="https://lad-installers.s3.amazonaws.com/installers/jdk-8u201-windows-x64.exe">jdk-8u201-windows-x64.exe</a></td>
+            <td>Sempre JDK, n&atilde;o JRE (~210 MB)</td>
+          </tr>
+          <tr>
+            <td><strong>Visual C++ 2013 (64-bit)</strong></td>
+            <td><a href="https://aka.ms/highdpimfc2013x64enu">vcredist_x64.exe</a> (Microsoft)</td>
+            <td>Instalar <strong>antes</strong> do PostgreSQL, sen&atilde;o o instalador dele falha</td>
+          </tr>
+          <tr>
+            <td><strong>PostgreSQL 9.6.24 (64-bit)</strong></td>
+            <td><a href="https://lad-installers.s3.amazonaws.com/installers/postgresql-9.6.24-1-windows-x64.exe">postgresql-9.6.24-1-windows-x64.exe</a></td>
+            <td>Porta 5432 (~240 MB)</td>
+          </tr>
+          <tr>
+            <td><strong>Apache Tomcat 9.0.17</strong></td>
+            <td><a href="https://lad-installers.s3.amazonaws.com/installers/apache-tomcat-9.0.17.exe">apache-tomcat-9.0.17.exe</a></td>
+            <td>Instalar como servi&ccedil;o, porta 80</td>
+          </tr>
+          <tr>
+            <td><strong>LAD Food (vers&atilde;o atual)</strong></td>
+            <td><a href="https://lad-downloads.pages.dev/latest/ladfood-desktop">ladfood.war</a></td>
+            <td>Baixa como <code>ladfood-&lt;vers&atilde;o&gt;.war</code>: renomeie para <strong>ladfood.war</strong> antes de copiar para <code>webapps</code> do Tomcat</td>
+          </tr>
+          <tr>
+            <td><strong>DLLs Daruma (64-bit)</strong></td>
+            <td><a href="https://itfast.com.br/site/downloads/IT4R_DLL64.zip">IT4R_DLL64.zip</a> (ItFast)</td>
+            <td>Extrair em <code>C:\DarumaFramework</code></td>
+          </tr>
+          <tr>
+            <td><strong>Notepad++</strong></td>
+            <td><a href="https://notepad-plus-plus.org/downloads/">notepad-plus-plus.org</a></td>
+            <td>Editor para arquivos de configura&ccedil;&atilde;o</td>
+          </tr>
+          <tr>
+            <td><strong>Revo Uninstaller</strong></td>
+            <td><a href="https://www.revouninstaller.com/revo-uninstaller-free-download/">revouninstaller.com</a></td>
+            <td>Vers&atilde;o gratuita, para desinstala&ccedil;&otilde;es limpas</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title" style="font-size:1.1rem;margin-top:2rem">3. LAD Remoto (acesso remoto da LAD)</h2>
+    <div class="alert alert-info">
+      <span class="alert-icon">&#128273;</span>
+      <div>
+        O LAD Remoto <strong>n&atilde;o tem arquivo fixo para baixar</strong>. O suporte da LAD gera um <strong>link de instala&ccedil;&atilde;o de uso &uacute;nico</strong> para cada loja e para cada computador (servidor, caixa 2, caixa 3...). Pe&ccedil;a o link ao suporte informando a loja e o computador.
+        <ol class="steps" style="margin-top:.5rem">
+          <li>Abra o link <strong>no pr&oacute;prio computador</strong> que vai receber o acesso (o link do servidor n&atilde;o serve para um caixa).</li>
+          <li>Execute o arquivo baixado e aceite a permiss&atilde;o do Windows.</li>
+          <li>Aguarde de 2 a 5 minutos e avise o suporte para conferir.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="alert alert-success">
+      <span class="alert-icon">&#128172;</span>
+      <div>
+        <strong>Atalho Suporte LAD</strong> (ajuda do assistente no computador do cliente): o instalador j&aacute; cria. Se o atalho sumiu, baixe
+        <a href="https://downloads.caixarapido.app.br/suporte/Suporte-LAD.cmd">Suporte-LAD.cmd</a> e execute (no Windows: &ldquo;Mais informa&ccedil;&otilde;es&rdquo; &gt; &ldquo;Executar assim mesmo&rdquo;).
+      </div>
     </div>
   </div>
 
