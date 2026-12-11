@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle de Estoque — da nota ao prato</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/apresentacao.css">
+<style>
+  .modos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 22px 0; }
+  .modo { background: var(--branco); border: 1px solid var(--linha); border-radius: 12px; padding: 22px; }
+  .modo .marca { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; color: var(--laranja); display: block; margin-bottom: 7px; }
+  .modo h4 { font-size: 1.02rem; margin-bottom: 8px; }
+  .modo p { font-size: .9rem; color: var(--texto-fraco); margin: 0 0 10px; }
+  .modo .mini { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .78rem; font-weight: 600; }
+  .modo .mini span { background: var(--azul-claro); color: var(--azul); padding: 4px 9px; border-radius: 6px; }
+  .modo .mini i { font-style: normal; color: var(--texto-fraco); }
+  .dupla { display: grid; gap: 16px; }
+  .dupla .tela { margin: 0; }
+  .conta { background: var(--branco); border: 1px solid var(--linha); border-radius: 12px; padding: 18px 20px; margin: 18px 0; font-size: .92rem; }
+  .conta .linha { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--linha); }
+  .conta .linha:last-child { border-bottom: 0; font-weight: 700; color: var(--laranja); }
+  .conta .linha span:last-child { font-family: 'JetBrains Mono', ui-monospace, monospace; white-space: nowrap; }
+  @media (max-width: 760px) { .lado { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="../assets/logo_transparente.png" alt="Lad Sistemas">
+    <span class="tag">Controle de Estoque</span>
+    <a href="../" class="voltar">← todas as apresentações</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Da nota de compra ao prato vendido,<br>o estoque que fecha a conta.</h1>
+    <p class="sub">A mercadoria entra pela nota com o custo certo, a ficha técnica diz quanto cada prato consome, a cozinha pede por requisição, a produção e as perdas são lançadas onde acontecem, e no fim o dono vê o que gastou de verdade contra o que deveria ter gastado. Tudo dentro do LadFood.</p>
+
+    <div class="essencial">
+      <div class="rot">O essencial</div>
+      <ul>
+        <li><strong>Custo de verdade:</strong> a nota entra convertida da caixa para a unidade, com desconto, frete, IPI e ST no custo.</li>
+        <li><strong>Cada saída tem dono:</strong> requisição, produção, perda e fechamento da cozinha registram quem tirou, quanto e para onde.</li>
+        <li><strong>Real × teórico:</strong> o que a cozinha gastou contra o que as vendas pediam pela ficha técnica, em kg e em R$.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="indice">
+  <div class="wrap">
+    <a href="#problema">O problema</a>
+    <a href="#fluxo">O fluxo</a>
+    <a href="#entrada">Entrada</a>
+    <a href="#ficha">Ficha técnica</a>
+    <a href="#requisicao">Requisição</a>
+    <a href="#producao">Produção</a>
+    <a href="#perdas">Perdas e fechamento</a>
+    <a href="#inventario">Inventário e reposição</a>
+    <a href="#resultado">Real × teórico e CMV</a>
+    <a href="#vender">Para vender</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section id="problema">
+  <h2><span class="num">1</span> O problema</h2>
+  <p class="lead">Todo dono de restaurante sabe quanto vendeu. Pouquíssimos sabem quanto a cozinha gastou, e é ali que a margem some.</p>
+  <p>O fardo de arroz entra como "1 unidade", o custo fica errado, a ficha técnica não existe ou está desatualizada, e a diferença entre o que foi comprado e o que foi vendido vira um número que ninguém consegue explicar no fim do mês.</p>
+
+  <div class="cartoes">
+    <div class="cartao nao">
+      <h4>Estoque no caderno ou na planilha</h4>
+      <p>A nota é lançada quando dá tempo, com o preço da caixa no lugar do preço do quilo. A cozinha pega o que precisa direto da câmara. Perda não é anotada. No inventário, "sumiu" é a única explicação, e o CMV é um palpite.</p>
+    </div>
+    <div class="cartao bom">
+      <h4>Com o estoque do LadFood</h4>
+      <p>A nota entra com conversão e custo certos. A cozinha recebe o que pediu, pesado e registrado. Perda e produção são lançadas onde acontecem. E o sistema mostra, insumo por insumo, onde a cozinha gastou mais do que a ficha técnica manda.</p>
+    </div>
+  </div>
+</section>
+
+<section id="fluxo">
+  <h2><span class="num">2</span> O fluxo completo</h2>
+  <p class="lead">O mesmo insumo, do caminhão até o relatório do dono.</p>
+
+  <div class="fluxo">
+    <div class="rot">O caminho do insumo</div>
+    <div class="itens">
+      <span class="item">Nota de compra</span><span class="seta">→</span>
+      <span class="item">Estoque principal</span><span class="seta">→</span>
+      <span class="item">Requisição atendida</span><span class="seta">→</span>
+      <span class="item">Cozinha</span><span class="seta">→</span>
+      <span class="item">Produção, perda e fechamento do dia</span><span class="seta">→</span>
+      <span class="item fim">Real × teórico</span>
+    </div>
+  </div>
+
+  <h3>Dois jeitos de baixar o insumo, escolhidos por categoria</h3>
+  <div class="modos">
+    <div class="modo">
+      <span class="marca">Pela venda</span>
+      <h4>A ficha técnica baixa sozinha</h4>
+      <p>No fechamento do caixa, cada prato vendido baixa os insumos da ficha dele. Ideal para bebida, sobremesa pronta e lojas menores, onde ninguém vai pesar sobra no fim do dia.</p>
+      <div class="mini"><span>Venda</span><i>→</i><span>Ficha técnica</span><i>→</i><span>Baixa do insumo</span></div>
+    </div>
+    <div class="modo">
+      <span class="marca">Por requisição</span>
+      <h4>A cozinha recebe e presta conta</h4>
+      <p>Na categoria marcada "baixa por requisição", a venda não mexe no insumo. Ele sai do estoque quando o estoquista atende o pedido da cozinha, e sai da cozinha pela perda e pelo fechamento do dia. É assim que se mede desperdício de verdade.</p>
+      <div class="mini"><span>Requisição</span><i>→</i><span>Cozinha</span><i>→</i><span>Sobra pesada</span></div>
+    </div>
+  </div>
+
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">app / categorias · editar</span>
+    </div>
+    <div class="corpo print"><img src="img/categoria-requisicao.jpg" alt="Edição de categoria com a opção Estoque baixa por requisição marcada" loading="lazy"></div>
+  </div>
+  <p class="legenda">Tela real do produto com dados de demonstração. Uma marca na categoria dos insumos muda o jeito de baixar.</p>
+</section>
+
+<section id="entrada">
+  <h2><span class="num">3</span> Entrada de mercadoria</h2>
+  <p class="lead">A nota diz "1 FD". O estoque precisa de "30 kg a R$ 5,29". O LadFood faz essa conta e aprende.</p>
+
+  <div class="cartoes">
+    <div class="cartao">
+      <span class="marca">Automática</span>
+      <h4>Notas a receber</h4>
+      <p>Com o Custo Vivo ligado, a nota emitida contra o CNPJ da loja aparece sozinha. O estoquista confere, escolhe o produto de cada item e confirma.</p>
+    </div>
+    <div class="cartao">
+      <span class="marca">Arquivo</span>
+      <h4>Importar o XML</h4>
+      <p>O fornecedor mandou o XML por e-mail? Importa e cada linha já vem com o produto vinculado e a quantidade por caixa. Item novo vira produto ali mesmo.</p>
+    </div>
+    <div class="cartao">
+      <span class="marca">Manual</span>
+      <h4>Por embalagem</h4>
+      <p>Nota sem XML: informa quantas caixas e o preço da caixa. O sistema converte para unidade e divide o preço.</p>
+    </div>
+  </div>
+
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">app / estoque / notas a receber · conferir</span>
+    </div>
+    <div class="corpo print"><img src="img/nota-conferir.jpg" alt="Conferência de nota: 1 fardo de arroz 5 kg com 6 pacotes vira 30 kg a R$ 5,29 por kg" loading="lazy"></div>
+  </div>
+  <p class="legenda">Tela real com dados de demonstração. "FD/0006/UN" na descrição da nota vira 6 pacotes de 5 kg: 30 kg entram no estoque.</p>
+
+  <div class="conta">
+    <div class="linha"><span>Nota: 1 fardo de arroz 5 kg com 6 pacotes</span><span>R$ 158,70</span></div>
+    <div class="linha"><span>Conversão lida da nota (1 FD = 6 × 5 kg)</span><span>30 kg</span></div>
+    <div class="linha"><span>Custo que vai para a ficha técnica</span><span>R$ 5,29 / kg</span></div>
+  </div>
+
+  <ul class="lista">
+    <li><strong>Aprende por fornecedor:</strong> na primeira nota o estoquista escolhe o produto e confere a conversão. Da próxima vez, o mesmo código daquele fornecedor já vem preenchido.</li>
+    <li><strong>Custo completo:</strong> soma frete, seguro, outras despesas, IPI e ST e desconta o desconto do item. É o custo que vai para a ficha técnica e para o CMV.</li>
+    <li><strong>Sem nota em dobro:</strong> a mesma chave não entra duas vezes, nota cancelada é recusada e uma nota parecida lançada à mão gera aviso.</li>
+    <li><strong>Conta a pagar junto:</strong> opcional, com o valor conferido.</li>
+    <li><strong>Escolhe onde entra:</strong> estoque principal ou outro local, como o bar ou o quiosque.</li>
+  </ul>
+
+  <div class="dupla">
+    <div class="tela">
+      <div class="chrome">
+        <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+        <span class="url">entrada de estoque · por embalagem</span>
+      </div>
+      <div class="corpo print"><img src="img/manual-embalagem.jpg" alt="Entrada manual: 2 embalagens a R$ 96" loading="lazy"><img src="img/manual-lista.jpg" alt="Item lançado: 48 unidades a R$ 4" loading="lazy"></div>
+    </div>
+    <div class="tela">
+      <div class="chrome">
+        <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+        <span class="url">importar produtos · XML da nota</span>
+      </div>
+      <div class="corpo print"><img src="img/xml-importar.jpg" alt="Importação de XML com item já vinculado: 2 caixas de 12 somam 24 unidades" loading="lazy"></div>
+    </div>
+  </div>
+  <p class="legenda">Telas reais com dados de demonstração. À esquerda, 2 caixas de 24 a R$ 96 entram como 48 und a R$ 4. À direita, o XML com a caixa de 12 já reconhecida.</p>
+
+  <div class="aviso info">
+    <p><strong>Preço subiu?</strong> O Custo Vivo acompanha o preço de cada insumo nota a nota e avisa quais pratos perderam margem. Veja a <a href="../custo-vivo/">apresentação do Custo Vivo</a>.</p>
+  </div>
+</section>
+
+<section id="ficha">
+  <h2><span class="num">4</span> Ficha técnica</h2>
+  <p class="lead">A receita de cada prato em gramas, com o custo do dia e o CMV calculados na hora.</p>
+
+  <div class="lado">
+    <div class="tela">
+      <div class="chrome">
+        <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+        <span class="url">fichas técnicas · prato</span>
+      </div>
+      <div class="corpo print"><img src="img/ficha-prato.jpg" alt="Ficha técnica de um prato: insumos com quantidade líquida, fator de correção, bruto e custo; custo R$ 3,22, preço R$ 30, CMV 10,7%" loading="lazy"></div>
+    </div>
+    <div>
+      <h3>O que cada ficha guarda</h3>
+      <ul class="lista">
+        <li><strong>Quantidade líquida</strong> de cada insumo, a que vai no prato.</li>
+        <li><strong>Fator de correção:</strong> o que se perde limpando. O sistema calcula o bruto que sai do estoque.</li>
+        <li><strong>Rendimento:</strong> a receita que rende 10 porções é cadastrada inteira, e o sistema divide.</li>
+        <li><strong>Índice de cocção:</strong> o ganho ou a perda de peso no preparo.</li>
+        <li><strong>Custo, preço, CMV e margem</strong> recalculados enquanto você edita, pelo custo atual dos insumos.</li>
+        <li><strong>Preparos:</strong> molho, massa e arroz pronto têm ficha própria e entram como insumo de outros pratos.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="legenda">Tela real com dados de demonstração.</p>
+
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">app / fichas técnicas</span>
+    </div>
+    <div class="corpo print"><img src="img/fichas.jpg" alt="Painel de fichas técnicas: pratos no cardápio, com ficha, sem ficha e CMV médio contra a meta" loading="lazy"></div>
+  </div>
+  <p class="legenda">Tela real com dados de demonstração. Quantos pratos ainda estão sem ficha e o CMV médio contra a meta da loja. Os filtros "sem ficha" e "CMV alto" mostram onde mexer primeiro.</p>
+</section>
+
+<section id="requisicao">
+  <h2><span class="num">5</span> Requisição: a cozinha pede, o estoque entrega</h2>
+  <p class="lead">Ninguém entra na câmara e pega. A cozinha pede, o estoquista separa e o sistema transfere.</p>
+
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><h4>A cozinha pede</h4><p>Escolhe os insumos, as quantidades e para qual cozinha vai: delivery, salão ou sushi bar.</p></div>
+    <div class="passo"><div class="n">2</div><h4>O estoquista separa</h4><p>Vê o pedido e o saldo do estoque, informa quanto separou de cada item e confirma.</p></div>
+    <div class="passo fim"><div class="n">3</div><h4>O sistema transfere</h4><p>O separado sai do estoque principal e entra na cozinha. Faltou? Fica como atendimento parcial ou "atender depois".</p></div>
+  </div>
+
+  <div class="dupla">
+    <div class="tela">
+      <div class="chrome">
+        <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+        <span class="url">app / estoque / requisições · nova</span>
+      </div>
+      <div class="corpo print"><img src="img/requisicao-nova.jpg" alt="Nova requisição de material com a cozinha de destino escolhida" loading="lazy"></div>
+    </div>
+    <div class="tela">
+      <div class="chrome">
+        <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+        <span class="url">app / estoque / requisições · atender</span>
+      </div>
+      <div class="corpo print"><img src="img/requisicao-atender.jpg" alt="Atendimento da requisição: pedido, estoque no pedido, separado e botão confirmar e transferir" loading="lazy"></div>
+    </div>
+  </div>
+  <p class="legenda">Telas reais com dados de demonstração.</p>
+
+  <h3>Locais de estoque</h3>
+  <p>Cada cozinha, bar, quiosque ou container do delivery pode ter saldo próprio. Transferir entre locais não muda o saldo da empresa, só onde a mercadoria está. Um local pode ter caixas do PDV vinculados: o que aquele caixa vende baixa dali.</p>
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">app / estoque / locais</span>
+    </div>
+    <div class="corpo print"><img src="img/locais.jpg" alt="Locais de estoque com duas cozinhas cadastradas" loading="lazy"></div>
+  </div>
+  <p class="legenda">Tela real com dados de demonstração.</p>
+</section>
+
+<section id="producao">
+  <h2><span class="num">6</span> Produção</h2>
+  <p class="lead">Diga quanto espera vender. O sistema diz o que produzir e o que o estoquista separa.</p>
+
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">app / produção / ordens · nova</span>
+    </div>
+    <div class="corpo print"><img src="img/ordem-producao.jpg" alt="Nova ordem de produção: demanda de 20 pratos explodida em o que produzir e o que o estoquista separa, com custo previsto" loading="lazy"></div>
+  </div>
+  <p class="legenda">Tela real com dados de demonstração. 20 pratos na demanda viram 4 kg de arroz e 6 kg de frango para separar, com o custo previsto.</p>
+
+  <div class="cartoes">
+    <div class="cartao">
+      <span class="marca">Planejar</span>
+      <h4>Ordem de produção</h4>
+      <p>A ficha técnica é aberta até a matéria-prima, passando pelos preparos. Saem o mapa de produção para imprimir e a requisição para o estoquista, já com a cozinha de destino.</p>
+    </div>
+    <div class="cartao">
+      <span class="marca">Registrar</span>
+      <h4>Produção</h4>
+      <p>Fez 10 kg de molho? Lança a produção: os insumos da ficha saem do estoque e o molho entra, com custo calculado pela soma dos insumos.</p>
+    </div>
+    <div class="cartao">
+      <span class="marca">Medir</span>
+      <h4>Rendimento</h4>
+      <p>Compara o que a ficha promete com o que a produção rendeu de verdade e mostra o desperdício de cada lote.</p>
+    </div>
+  </div>
+
+  <div class="dupla">
+    <div class="tela">
+      <div class="chrome">
+        <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+        <span class="url">app / produção</span>
+      </div>
+      <div class="corpo print"><img src="img/registrar-producao.jpg" alt="Registrar produção: onde foi produzido, produto e quantidade" loading="lazy"></div>
+    </div>
+    <div class="tela">
+      <div class="chrome">
+        <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+        <span class="url">app / produção / rendimento</span>
+      </div>
+      <div class="corpo print"><img src="img/rendimento.jpg" alt="Rendimento de produção do período: produções, abaixo do padrão, desvio médio e desperdício" loading="lazy"></div>
+    </div>
+  </div>
+  <p class="legenda">Telas reais com dados de demonstração.</p>
+</section>
+
+<section id="perdas">
+  <h2><span class="num">7</span> Perdas e fechamento da cozinha</h2>
+  <p class="lead">O que foi para o lixo é lançado na hora, com motivo. O que sobrou é pesado no fim do dia.</p>
+
+  <div class="dupla">
+    <div class="tela">
+      <div class="chrome">
+        <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+        <span class="url">app / perdas / lançar</span>
+      </div>
+      <div class="corpo print"><img src="img/perda-lancar.jpg" alt="Lançar perda: de onde saiu, produto, quantidade, motivo, área, observação e foto" loading="lazy"></div>
+    </div>
+    <div>
+      <h3>Perdas</h3>
+      <ul class="lista">
+        <li>Lançada pelo celular, com motivo, área e foto quando precisa de prova.</li>
+        <li>Diz de onde saiu: estoque principal ou a cozinha.</li>
+        <li>O gestor aprova ou estorna, e define metas de perda.</li>
+        <li>O dashboard mostra quanto está sendo perdido, quanto disso era evitável e a comparação com o período anterior, loja por loja.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="legenda">Tela real com dados de demonstração.</p>
+
+  <h3>Fechamento da cozinha</h3>
+  <p>No fim do dia, a cozinha pesa e informa o que sobrou de cada insumo. O resto sai como consumo do dia, e a sobra fica na cozinha para amanhã, somando com a próxima requisição.</p>
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">app / estoque / fechamento da cozinha</span>
+    </div>
+    <div class="corpo print"><img src="img/fechamento-cozinha.jpg" alt="Fechamento da cozinha: requisições que entraram, saldo na cozinha, campo sobrou e consumo por insumo" loading="lazy"></div>
+  </div>
+  <p class="legenda">Tela real com dados de demonstração. Errou a pesagem? O fechamento pode ser estornado e refeito.</p>
+</section>
+
+<section id="inventario">
+  <h2><span class="num">8</span> Inventário e reposição</h2>
+  <p class="lead">Contar o estoque deixa de ser um dia perdido, e o sistema diz o que comprar.</p>
+
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">app / inventário</span>
+    </div>
+    <div class="corpo print"><img src="img/inventario.jpg" alt="Contagem de inventário por categoria com teórico, contado e diferença" loading="lazy"></div>
+  </div>
+  <p class="legenda">Tela real com dados de demonstração.</p>
+  <ul class="lista">
+    <li><strong>Por partes:</strong> conta por categoria, salva o rascunho e continua depois.</li>
+    <li><strong>Teórico × contado:</strong> a diferença aparece produto a produto antes de fechar.</li>
+    <li><strong>Fechar a contagem</strong> gera o ajuste de estoque, e o relatório guarda o histórico de cada contagem.</li>
+  </ul>
+
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">app / estoque / posição</span>
+    </div>
+    <div class="corpo print"><img src="img/posicao.jpg" alt="Posição de estoque: a repor, abaixo do mínimo, acima do máximo, consumo por dia, cobertura em dias e ponto de reposição" loading="lazy"></div>
+  </div>
+  <p class="legenda">Tela real com dados de demonstração.</p>
+  <ul class="lista">
+    <li><strong>Cobertura em dias:</strong> saldo dividido pelo consumo médio dos últimos 30 dias, somando venda, produção, perda e ajustes.</li>
+    <li><strong>Ponto de reposição:</strong> usa o prazo de entrega do último fornecedor mais os dias de segurança que o gestor escolhe.</li>
+    <li><strong>Sugestão de compra</strong> para o ciclo de compra da loja, e filtros "só quem precisa repor" e "fora dos limites".</li>
+  </ul>
+</section>
+
+<section id="resultado">
+  <h2><span class="num">9</span> Real × teórico e CMV</h2>
+  <p class="lead">A pergunta que justifica todo o resto: a cozinha gastou o que devia?</p>
+
+  <div class="tela">
+    <div class="chrome">
+      <span class="ponto" style="background:#ff5f57"></span><span class="ponto" style="background:#febc2e"></span><span class="ponto" style="background:#28c840"></span>
+      <span class="url">app / estoque / consumo real × teórico</span>
+    </div>
+    <div class="corpo print"><img src="img/real-teorico.jpg" alt="Consumo real × teórico: custo real, custo teórico e diferença por insumo, em kg e em reais" loading="lazy"></div>
+  </div>
+  <p class="legenda">Tela real com dados de demonstração. No exemplo não houve venda no período, então todo o consumo aparece como diferença; numa loja em operação, a diferença é só o que passou da ficha.</p>
+
+  <div class="cartoes">
+    <div class="cartao">
+      <span class="marca">Real</span>
+      <h4>O que saiu da cozinha</h4>
+      <p>Fechamentos do dia mais as perdas lançadas.</p>
+    </div>
+    <div class="cartao">
+      <span class="marca">Teórico</span>
+      <h4>O que as vendas pediam</h4>
+      <p>Pratos vendidos no período vezes a ficha técnica de cada um.</p>
+    </div>
+    <div class="cartao">
+      <span class="marca">Diferença</span>
+      <h4>Onde está o dinheiro</h4>
+      <p>Diferença positiva é a cozinha gastando mais do que vendeu: porção maior, desperdício não lançado ou desvio. Em kg e em R$, insumo por insumo.</p>
+    </div>
+  </div>
+
+  <h3>E o CMV do mês</h3>
+  <p>O acompanhamento de CMV mostra o custo sobre o que foi vendido, por categoria, por comanda e na engenharia de cardápio, com a lista dos maiores ofensores: os insumos com maior desvio entre a contagem e o teórico, somado às perdas.</p>
+</section>
+
+<section id="vender">
+  <h2><span class="num">10</span> Para o time comercial</h2>
+  <div class="interno">
+    <span class="marca-int">Uso interno</span>
+
+    <h3>Como demonstrar em 10 minutos</h3>
+    <div class="passos">
+      <div class="passo"><div class="n">1</div><h4>Uma nota</h4><p>Mostre o fardo virando kg com o custo certo. É a dor que todo dono reconhece.</p></div>
+      <div class="passo"><div class="n">2</div><h4>Uma ficha</h4><p>Abra um prato e mostre o CMV mudando quando você troca a gramatura.</p></div>
+      <div class="passo"><div class="n">3</div><h4>Um dia da cozinha</h4><p>Requisição, perda e fechamento: o caminho do insumo até a sobra.</p></div>
+      <div class="passo fim"><div class="n">4</div><h4>O real × teórico</h4><p>Termine aqui. É o número que o dono nunca teve.</p></div>
+    </div>
+
+    <h3>Quem é o cliente certo</h3>
+    <ul class="lista">
+      <li>Restaurante com cozinha de produção (japonês, pizzaria, self-service, hamburgueria com preparos próprios)</li>
+      <li>Dono que sente que o CMV está alto mas não sabe dizer onde</li>
+      <li>Quem tem estoquista ou quer separar quem compra de quem usa</li>
+      <li>Mais de uma cozinha ou mais de uma loja, inclusive franquia</li>
+    </ul>
+
+    <h3>Perguntas para qualificar</h3>
+    <ul class="lista">
+      <li>Quanto foi o seu CMV no mês passado? Como você chegou nesse número?</li>
+      <li>A cozinha pega mercadoria direto do estoque ou alguém entrega?</li>
+      <li>Vocês têm ficha técnica dos pratos? Ela está no sistema ou num papel?</li>
+      <li>Quando sobra ou estraga, alguém anota?</li>
+      <li>Como as notas dos fornecedores são lançadas hoje, e por quem?</li>
+    </ul>
+
+    <h3>Objeções e resposta</h3>
+    <div class="qa">
+      <div class="p">"Não tenho tempo de cadastrar ficha técnica."</div>
+      <div class="r">Comece pelos 20 pratos que mais vendem: eles costumam ser a maior parte do faturamento. O painel de fichas mostra quais faltam e o CMV de cada uma aparece na hora. A implantação ajuda a montar as primeiras.</div>
+    </div>
+    <div class="qa">
+      <div class="p">"Minha cozinha não vai pesar sobra todo dia."</div>
+      <div class="r">Então use a baixa pela venda: a ficha técnica baixa sozinha no fechamento do caixa e o inventário mostra a diferença. A requisição fica para as categorias que pesam no custo, como proteína e peixe.</div>
+    </div>
+    <div class="qa">
+      <div class="p">"Lançar nota dá muito trabalho."</div>
+      <div class="r">Com o Custo Vivo a nota chega sozinha. Sem ele, importa o XML. Nos dois casos o sistema aprende a conversão de cada fornecedor e, da segunda nota em diante, é conferir e confirmar.</div>
+    </div>
+    <div class="qa">
+      <div class="p">"Já tenho um sistema de estoque."</div>
+      <div class="r">Separado do PDV, ele não sabe o que foi vendido, então não consegue calcular o teórico. No LadFood a venda, a ficha e o estoque estão no mesmo lugar.</div>
+    </div>
+
+    <h3>Antes de fechar</h3>
+    <ul class="lista">
+      <li>Notas a receber automáticas exigem o Custo Vivo e o certificado digital A1 da loja</li>
+      <li>Permissões no LadFood: "Estoque" para quem lança, "Conferir estoque" para o inventário e "Ordem de produção" para quem planeja</li>
+      <li>Combinar na implantação: cadastro dos insumos, fichas dos pratos principais e o inventário inicial. Sem inventário inicial, o saldo começa em zero</li>
+      <li>Alinhar o valor com a diretoria antes de citar número ao cliente</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">11</span> Em uma frase</h2>
+  <div class="fecho">
+    <p>A nota entra com o custo certo, a ficha técnica diz quanto cada prato consome, a cozinha só gasta o que pediu e presta conta do que sobrou, e o dono vê, em reais, onde o CMV escapa, sem sair do sistema que já usa para vender.</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Lad Sistemas · Controle de Estoque · material de apoio comercial
+</footer>
+
+</body>
+</html>
